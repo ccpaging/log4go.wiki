@@ -17,7 +17,10 @@ log4go 和 logrus 的对比与分析
 3. <https://github.com/siddontang/go/tree/master/log>
 4. <https://github.com/sirupsen/logrus>
 5. <https://github.com/YoungPioneers/blog4go>
-6. <https://github.com/YoungPioneers/blog4go-benchmark> 各种 go log 的benchmark对比
+6. <https://github.com/YoungPioneers/blog4go-benchmark>
+
+   各种 go log 的benchmark对比
+
 7. <https://github.com/cihub/seelog>
 
 ## 异步写入日志
@@ -66,7 +69,7 @@ func (log Logger) AddFilter(name string, lvl Level, writer LogWriter) Logger {
 3. 在`Close()`中关闭资源
 4. 在应用程序中调用 `AddFilter` 把新的日志扩展加入到log4go日志结构中
 
-大功告成了。
+大功告成了。具体实现代码见后续版本。
 
 其中，Add filter name 是 Logger map 的索引关键字，log4go 使用了：
 
