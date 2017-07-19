@@ -143,8 +143,10 @@ log4go 自带 rotate。linux 系统本来是有 logrotate 的，用 cron 定时�
 
 ---
 
-好吧。暂时就想到这么多了。很多有趣的工作正在进行……请关注：
-
-<https://github.com/ccpaging/log4go>
+好吧。暂时就想到这么多了。很多有趣的工作正在进行……
 
 再次感谢 <doraemonext@gmail.com> 童鞋的好文：[log4go 和 logrus 的对比与分析](https://www.doraemonext.com/archives/783.html)
+
+请关注：
+
+<https://github.com/ccpaging/log4go>
