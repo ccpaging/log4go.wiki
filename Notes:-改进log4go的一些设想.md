@@ -6,8 +6,8 @@ log4go 和 logrus 的对比与分析
 
 顺藤摸瓜，找了一窝关于日志的设计。链接如下（含老的链接）：
 
-1. <https://github.com/alecthomas/log4go/> 这是log4go项目的“鼻祖”。
-2. <https://github.com/ngmoco/timber> 实现了结构化，写文件缓冲，热配置等
+1. <https://github.com/alecthomas/log4go/> 这是log4go项目的“鼻祖”
+2. <https://github.com/ngmoco/timber> 实现了结构化，写文件缓冲，热配置等。把log4go重构的面目全非
 3. <https://github.com/siddontang/go/tree/master/log>
 4. <https://github.com/sirupsen/logrus>
 5. <https://github.com/YoungPioneers/blog4go>
