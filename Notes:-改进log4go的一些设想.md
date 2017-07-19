@@ -21,7 +21,11 @@ log4go 的特点之一是异步写入。格式化日志记录、写入文件、�
 
 ## 自扩展日志接口
 
-其实，log4go 是支持类似 logrus 的扩展特性的。正好纠结于 color term log 的设计如何处理的问题……因为这个功能使用了第三方包。放在log4go里增加了它的依赖性。但这确实又是我特别特别喜欢的一个功能。于是做了这方面的尝试。
+其实，log4go 是支持类似 logrus 的扩展特性的。
+
+正好纠结于 color text term log 的设计如何处理的问题……因为这个功能使用了第三方包。放在log4go里增加了它的依赖性。但这确实又是我特别特别喜欢的一个功能。
+
+不如把 color text term log 做成扩展日志接口。说干就干……
 
 log4go 中可用的扩展接口定义如下：
 
@@ -49,7 +53,7 @@ func (log Logger) AddFilter(name string, lvl Level, writer LogWriter) Logger {
 }
 ```
 
-扩展程序（或者说插件）只要做：
+扩展程序只要做：
 
 1. `NewXXXLogWrite`，初始化插件说使用的资源。 
 2. `LogWrite(rec *LogRecord)`，输出日志记录
@@ -98,15 +102,13 @@ log4go 4.0.2 支持 xml 和 json 配置。日志文件的配置有三种方式�
 2. 单独的配置文件
 3. 存于主程序配置文件中
 
-日志系统作为一个辅助功能，常常面临的是第三种情况。配置文件的格式多种多样。例如：
+日志系统作为一个辅助功能，常常面临的是第三种情况。而配置文件的格式多种多样。例如：
 
-windows ini, linux config, json, xml
+windows ini, linux config, json, xml ...
 
-郁闷了……
+郁闷。log4go 不应当去支持所有的配置文件格式，而是提供接口，让用户可以根据自己的*主程序*的设计需要，自行扩展。
 
-log4go 不应当去支持所有的配置文件格式，而是提供接口，让用户可以根据自己的*主程序*的设计需要，自行扩展。
-
-因此，下一个版本的 log4go 我希望能把 xml 和 json 配置文件都以扩展配置文件接口的方式实现。
+也许应该把 xml 和 json 配置文件支持都以扩展配置文件接口的方式实现，而不是跟 log4go 的主程序捆绑在一起。
 
 ## 文件日志的写缓冲
 
@@ -131,7 +133,9 @@ BenchmarkCacheFileUtilNotLog-4           5000000               240 ns/op
 
 ## Rotate 的改进设想
 
-log4go 自带 rotate。linux 系统本来是有 logrotate 的，用 cron 定时执行。非常棒的设计。
+log4go 自带 rotate。
+
+linux 系统本来是有 logrotate 的，用 cron 定时执行。非常棒的设计。
 简单说，就是写日志文件归写日志文件，不要去做任何转储的判断。程序员可根据系统的实际运行情况，
 自行转储的时间间隔。转储时：
 
