@@ -58,12 +58,12 @@ func main() {
 
 效果如下图：
 
-[](images/colorlog.png)
+![colorlog](images/colorlog.png)
 
 是不是很漂亮？运行环境：windows ConEmu。
 colorlog 目前可以支持 Windows、Linux 以及 Cygwin 的 mintty 和 **tmux**。
 
-[](images/tmux.png)
+![tmux](images/tmux.png)
 
 `github.com/ccpaging/log4go/colorlog`，这是一个彩色字符终端的log4go扩展插件。
 
