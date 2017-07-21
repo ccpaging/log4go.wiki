@@ -116,8 +116,8 @@ func (log Logger) AddFilter(name string, lvl Level, writer LogWriter) Logger {
 ## 兼容标准log库
 
 为了方便习惯于标准log库的程序员，封装了与标准库兼容的函数。
-原来使用标准 log 库的程序只需换一下第三包就可以用 log4go 了？
-好吧。这只是一个设想……
+原来使用标准 log 库的程序只需换成 log4go 就可以用了？
+想得美？！这是一个值得尝试的设想……
 
 ```Go
     func Fatal(v ...interface{})
