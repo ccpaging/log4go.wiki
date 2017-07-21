@@ -71,7 +71,7 @@ colorlog 目前可以支持 Windows、Linux 以及 Cygwin 的 mintty 和 **tmux*
 
 ## 全局变量和全局函数
 
-所以，log4go也有一个全局变量和一堆全局函数封装。详见：wrapper.go
+所以，log4go也有一个全局变量和一堆全局函数封装。详见：[wrapper.go](https://github.com/ccpaging/log4go/blob/master/wrapper.go)
 
 ```Go
 var (
@@ -149,12 +149,14 @@ func (log Logger) AddFilter(name string, lvl Level, writer LogWriter) Logger {
 time.Sleep(200 * time.Millisecond)
 ```
 
-纳尼？延时了200ms。我承认，这个问题让我困惑了好久。如果没有这个延时，
-可能在终端上**什么**也看不到。go语言设计这门课，考试通不过，挂科……惨。
+纳尼？延时了200ms。我承认，这个问题令人困惑。如果没有这个延时，
+可能在终端上**什么**也看不到。后果很严重……考试通不过，挂科……惨……
 
-因为 log4go 的每个日志都在一个 go routine 中运行。如果测试程序写的太简单了，
+log4go 的每个日志都在一个 go routine 中运行。如果测试程序写的太简单了，
 go routine 还没有来得及运行，主程序就退出了。
 
 曾经设想在go routine中加 channel……然并没有什么用……
 
-睡 200ms 是最优雅的解决方案了。就酱紫。
+睡 200ms 是最优雅的解决方案了。
+
+就酱紫。
